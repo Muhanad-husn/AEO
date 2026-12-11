@@ -70,8 +70,9 @@ Before starting an issue and before finishing it, the building agent looks at
 branches, worktrees and unstaged files and settles them itself. The founder was
 writing "check the git i suspect a stale branch or work tree" and "decide over the
 changed unstaged files" mid-session. A worktree whose branch is merged is
-removed. A merged branch is named in one line for the orchestrator to delete,
-because `block-merge` keeps branch deletion with the orchestrator. An unmerged stale
+removed. A merged branch is named in one line for the founder to approve, and the
+main session deletes it on that approval, because `block-merge` refuses branch
+deletion from a subagent. An unmerged stale
 branch or worktree is reported in one line and left alone. Unstaged files are
 sorted: its own work is committed, generated output is ignored or cleaned, and a
 file it did not touch is left alone and named in one line. The founder is asked
@@ -82,7 +83,10 @@ A project that declares `AEO_WORKTREE_LINKS` in `.claude/settings.json` has git-
 ## A small fix goes straight to a pull request
 
 No planning ceremony for a fix-sized change. One worktree, one branch, one pull
-request, and the founder merges. A change that turns out to touch a shared module
+request, and the founder merges. When the building is handed to a dispatched
+agent, the dispatch call states that agent's model, because an agent dispatched
+without one inherits the session's model, which is usually the most expensive one
+in use. A change that turns out to touch a shared module
 or core dependency wiring has stopped being fix-sized and is planned instead.
 
 Commits are small, green, and Conventional. A spec the change contradicts is
