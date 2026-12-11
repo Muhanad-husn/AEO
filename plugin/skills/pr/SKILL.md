@@ -55,12 +55,16 @@ Push the branch and open the pull request against the repository's default
 branch, resolved from the repository rather than assumed to be `main`
 (`git symbolic-ref --short refs/remotes/origin/HEAD`, or
 `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`). A branch
-push and `gh pr create` need no approval. Merging and branch deletion stay with
-the founder, and the `block-merge` hook holds that line for every subagent.
+push and `gh pr create` need no approval. Merging stays with
+the founder, and the `block-merge` hook holds that line for every subagent. Once
+the pull request is merged, the main session deletes the branch, local and remote,
+and removes its worktree without asking.
 
-A force-push is for the builder's own branch after a rebase, with
-`--force-with-lease`. Ask the founder before rewriting history on a branch
-someone else may have fetched, because it removes commits a reader already saw.
+After a rebase, the orchestrator or builder force-pushes a feature branch with
+`--force-with-lease` without asking, whoever may have fetched it. The default
+branch is never force-pushed. If the lease refuses the push because someone
+else pushed to the branch, do not force past it: stop and tell the founder,
+because another hand's commits are at stake.
 The default branch takes changes through a pull request only, which is what
 keeps the merge with the founder. Say the branch name in the report, because
 something has to retire it later and this skill does not.

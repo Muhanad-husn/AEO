@@ -70,9 +70,10 @@ Before starting an issue and before finishing it, the building agent looks at
 branches, worktrees and unstaged files and settles them itself. The founder was
 writing "check the git i suspect a stale branch or work tree" and "decide over the
 changed unstaged files" mid-session. A worktree whose branch is merged is
-removed. A merged branch is named in one line for the founder to approve, and the
-main session deletes it on that approval, because `block-merge` refuses branch
-deletion from a subagent. An unmerged stale
+removed. Once its pull request shows as merged, the main session deletes the
+branch, local and on the remote, without asking. A building subagent names the
+merged branch in one line to the orchestrator instead, because `block-merge`
+refuses branch deletion from a subagent. An unmerged stale
 branch or worktree is reported in one line and left alone. Unstaged files are
 sorted: its own work is committed, generated output is ignored or cleaned, and a
 file it did not touch is left alone and named in one line. The founder is asked

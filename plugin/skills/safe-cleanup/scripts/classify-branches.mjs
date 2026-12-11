@@ -4,7 +4,7 @@
  *
  * Scope: LOCAL branches only. This script NEVER touches the remote (no push --delete).
  * Default: DRY-RUN — it reports and deletes nothing. Deletion happens only with --apply --yes
- * plus the category flag(s) you approve.
+ * plus the category flag(s) you pass.
  *
  * Safety guarantees:
  *   - Stops rather than run on a detached HEAD (the "current branch" must be well-defined to protect it).
@@ -36,7 +36,7 @@
  *   --yes               required with --apply as an explicit go-ahead
  *   --delete-merged     in apply mode, delete branches classified "merged"
  *   --delete-abandoned  in apply mode, also delete "abandoned" (closed-unmerged-PR) branches — these carry
- *                       commits NOT in the base; you opt into losing them (recoverable via reflog / the log)
+ *                       commits NOT in the base; the recovery SHA is logged first (restore with git branch <name> <sha>)
  *   --log <path>        recovery-log path (default: .tdd-branch-cleanup.log at repo root)
  *   --json              also print machine-readable JSON of the classification
  */
@@ -201,8 +201,8 @@ function remoteHeads(remote) {
  * out, and the first build gave every actor a worktree, so the local delete failed every
  * time; the merge had already gone through, the error named the local branch, and the
  * remote branch survived unmentioned. Nothing else in this plugin would ever notice: the
- * skill is local-only, deliberately, and stays that way. This reports; the founder
- * deletes.
+ * skill is local-only, deliberately, and stays that way. This reports; the main
+ * session deletes the branch once its PR shows as merged.
  *
  * An open PR on the branch wins, exactly as it does locally — that is active work, not a
  * leftover. A branch with no merged PR is not this defect and is not guessed at.
@@ -376,7 +376,7 @@ function main() {
   console.log(`Summary: ${merged.length} merged · ${abandoned.length} abandoned · ${aheadPr.length} ahead-of-merged-pr (kept) · ${openPr.length} open-PR (kept) · ${localOnly.length} local-only/unknown (kept)`);
 
   // Remote branches whose PR merged (#125). Report only — deleting on the remote would
-  // change this skill's posture and is the founder's own call.
+  // change this skill's posture; the main session does it once the PR shows as merged.
   //
   // Skipped with a stated reason rather than printed empty when the answer is not known:
   // an empty REMOTE block reads as "nothing stranded", which is the one claim that cannot
@@ -415,7 +415,7 @@ function main() {
   if (!apply) {
     console.log('\n(DRY-RUN — nothing deleted.)');
     if (merged.length) console.log(`  To delete the ${merged.length} merged branch(es):     ${fullCmd} --apply --yes --delete-merged`);
-    if (abandoned.length) console.log(`  To ALSO delete the ${abandoned.length} abandoned branch(es): add --delete-abandoned (these drop commits not in ${base} — recoverable via reflog only)`);
+    if (abandoned.length) console.log(`  To ALSO delete the ${abandoned.length} abandoned branch(es): add --delete-abandoned (these drop commits not in ${base}; the recovery SHA is logged first, restore with git branch <name> <sha>)`);
     const kept = aheadPr.length + openPr.length + localOnly.length;
     if (kept) console.log(`  ${kept} branch(es) are never auto-deleted (open PR, unmerged local work, or commits beyond a merged PR).`);
     return;

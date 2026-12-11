@@ -1,6 +1,6 @@
 ---
 name: new-project
-description: Stand up a new project repository with its goal already written down, so its first session start reads a real number instead of "none declared". Asks which product oracle the project has before writing a line, then writes the tree with logs/ first, RULES.md with a kill line, PLAN.md with a status table, LEDGER.md when money moves, lands one green commit on main, and prepares the GitHub remote and its branch protection for the founder. Trigger on starting a new project, repo or codebase from scratch, on scaffolding or bootstrapping an empty folder, or on asking what to do first after installing this plugin.
+description: Stand up a new project repository with its goal already written down, so its first session start reads a real number instead of "none declared". Asks which product oracle the project has before writing a line, then writes the tree with logs/ first, RULES.md with a kill line, PLAN.md with a status table, LEDGER.md when money moves, lands one green commit on main, and creates the GitHub remote and its branch protection. Trigger on starting a new project, repo or codebase from scratch, on scaffolding or bootstrapping an empty folder, or on asking what to do first after installing this plugin.
 ---
 
 # New project
@@ -75,8 +75,11 @@ trustworthy.
 
 ## The remote and its branch protection
 
-Outward-facing, so both commands are prepared with the owner and repository filled in, put
-to the founder, and run by you on an explicit approval rather than handed over to type.
+Outward-facing, so both commands are prepared with the owner and repository filled in. The
+default case is a private repository under the founder's own account with branch protection:
+run both without asking and report after. Put to the founder first, and run only on an
+explicit yes: a public repository, or an owner that is an organisation or anyone other than
+his own account.
 
 ```
 gh repo create <owner>/<repo> --private --source=. --remote=origin --push
