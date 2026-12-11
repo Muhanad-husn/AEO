@@ -450,6 +450,7 @@ describe('forge merge tool (D14)', () => {
     const r = runHook({ tool_name: 'mcp__plugin_github_github__merge_pull_request', tool_input: {} });
     assert.equal(r.status, 2);
     assert.match(r.stderr, /subagents and the forge merge tool never merge\./);
+    assert.match(r.stderr, /the main session merges with `gh pr merge`/, 'the refusal names the route that is open');
   });
 
   test('a different server namespace still matches: the pattern is namespace-agnostic', () => {

@@ -86,7 +86,9 @@ function forgeAction(toolName) {
 // also does — nothing else on the forge is this gate's business any more.
 function checkForgeTool(action) {
   if (FORGE_MERGE_ACTION_RE.test(action)) {
-    blockMerge('subagents and the forge merge tool never merge.');
+    // Its own closing: this tool is closed to the main session too, so the shared line
+    // would not say which route is open. `gh pr merge` is the one that is.
+    block('subagents and the forge merge tool never merge. Prepare the PR; after founder approval the main session merges with `gh pr merge`.');
   }
 }
 
