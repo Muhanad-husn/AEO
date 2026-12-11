@@ -1,5 +1,5 @@
 {
-  "description": "AEO Phase 1 gates and the SessionStart ground-truth reporter.",
+  "description": "AEO's gate for merges and production data, and the SessionStart status reporter.",
   "hooks": {
     "SessionStart": [
       {

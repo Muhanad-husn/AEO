@@ -53,7 +53,7 @@ is not and deleting it drops it.
   invents work. The script never deletes on the remote, but it does list remote
   branches whose PR merged, because nothing else does: `gh pr merge
   --delete-branch` deletes the local branch first and stops on that failure, so
-  a branch held by a worktree stays on `origin` indefinitely (#125). Retiring
+  a branch held by a worktree stays on `origin` indefinitely. Retiring
   one is `git push origin --delete <branch>`, and it stays the founder's call.
 - **The classifier matches the live script, not a copy of it (V-02).** Two
   fixes once lived in a production hook and never reached the skill that

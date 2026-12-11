@@ -1091,8 +1091,8 @@ function formatBanner(failures) {
     ...failures.map((f) => `  - ${f.name}: ${f.detail}`),
     '',
     '  A hook that cannot start exits non-zero but not 2, which Claude Code treats as a',
-    '  non-blocking error: the tool call proceeds. These gates are failing OPEN. Merge,',
-    '  commit and path enforcement are not running until this is fixed.',
+    '  non-blocking error: the tool call proceeds. These gates are failing OPEN. Merge',
+    '  and production-data enforcement are not running until this is fixed.',
     rule,
   ];
   return lines.join('\n');

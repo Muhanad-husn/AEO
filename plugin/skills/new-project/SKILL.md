@@ -32,17 +32,17 @@ both questions, and the stack question, before writing anything.
 ## What the scaffold leaves behind, and why each file is there
 
 - **`RULES.md`**, one page, carrying a `**Kill line.**` item. The kill line is the bar the
-  sensorium prints beside the score (phase 2 decision 4). It says what result means the
+  sensorium prints beside the score. It says what result means the
   method is wrong rather than the attempt; a project that cannot say that has no bar.
 - **`PLAN.md`**, with a status table under a `Status` heading whose header runs
-  `| Phase | State | Score |`. That table is the oracle as the harness sees it (phase 2
-  decision 3), one row per phase, `State` turning `done` as each closes.
+  `| Phase | State | Score |`. That table is the oracle as the harness sees it, one row
+  per phase, `State` turning `done` as each closes.
 - **`LEDGER.md`**, when money moves: first line holding `Ceiling $<n>`, then a table with
   `Phase`, `Dollars` and `Balance` columns. A phase's dollars are summed from here and
-  never from the status table (phase 0 decision 2).
+  never from the status table.
 - **`README.md`**, one paragraph in the founder's own words about what this product is.
 
-Each of those strings is a marker a reader under `plugin/hooks/` matches on, which is why
+Each of those strings is a marker a reader under `${CLAUDE_PLUGIN_ROOT}/hooks/` matches on, which is why
 the steps declare them in `requires`. A file that keeps its heading but loses its marker
 still looks written and reports nothing.
 
@@ -58,7 +58,7 @@ before `logs/` does.
 
 Before any of that, file the founder's own Markdown from the project root into
 `founderDocs.destination`, skipping the fixed `excludeAtRoot` names. A PRD is the input
-this skill starts from, not something it produces (issue #124). A name already taken under
+this skill starts from, not something it produces. A name already taken under
 `docs/` stays at the root and is named in the report.
 
 `.claude/settings.json` also carries a `permissions.allow` list for the git and gh work a
@@ -69,7 +69,7 @@ Steps carrying `from` take path and content from the chosen stack's seed. Node i
 seeded stack, because node is the one toolchain this plugin already requires (D8). For any
 other stack write the manifest, one trivial passing test and `aeo-tests.json` yourself, to
 that stack's conventions. `aeo-tests.json` is the project's record of its own test
-command, one key holding one command line, tracked in git (D29, amended by D30). Run the command the record
+command, one key holding one command line, tracked in git ([D10](${CLAUDE_PLUGIN_ROOT}/DECISIONS.md)). Run the command the record
 names and require green. Exactly one commit lands, on `main`, green, or the founder's first real change is where they find out the baseline was never
 trustworthy.
 
@@ -110,10 +110,11 @@ template. A fresh reader with no other context should be able to answer two ques
 it alone: who may merge, and what happens when code and spec disagree. Land it on a branch
 and through a pull request, since branch protection now forbids the direct push.
 
-Scaffold only into the directory the founder named, never into this plugin's own
-repository and never into `~/.claude`. A table producing an answer nobody gave is how a
+Scaffold only into the directory the founder named. This plugin's own repository and
+`~/.claude` are not project directories, and a scaffold there overwrites the harness's own
+files. A table producing an answer nobody gave is how a
 project ends up with a bar it never chose. This skill does not merge and does not open a
 pull request on its own judgement.
 
-When the report is done, tell the founder the next step: run `/sprint-plan` in a fresh
+When the report is done, tell the founder the next step: run `/aeo:sprint-plan` in a fresh
 session to slice the PRD into issues, before any product code.
