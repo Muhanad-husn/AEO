@@ -45,7 +45,7 @@ what it cost, and which consumer number it expects to move.
 
 **The harness: one hook, two skills, one readout, nothing else.**
 - `block-merge`, at `~/.claude/hooks/block-merge.mjs`, wired in `~/.claude/settings.json`.
-  It keeps merging and branch deletion with the founder and applies to every subagent.
+  It keeps merging with the founder and branch deletion with the main session, and applies to every subagent.
 - `/sprint-plan`, typed by the founder once per phase. It slices the phase into issues
   under `plans/` and files them on his approval.
 - `/status`, for the readout at any time. The same renderer runs at session start from

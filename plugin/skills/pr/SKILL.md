@@ -55,8 +55,10 @@ Push the branch and open the pull request against the repository's default
 branch, resolved from the repository rather than assumed to be `main`
 (`git symbolic-ref --short refs/remotes/origin/HEAD`, or
 `gh repo view --json defaultBranchRef --jq .defaultBranchRef.name`). A branch
-push and `gh pr create` need no approval. Merging and branch deletion stay with
-the founder, and the `block-merge` hook holds that line for every subagent.
+push and `gh pr create` need no approval. Merging stays with
+the founder, and the `block-merge` hook holds that line for every subagent. Once
+the pull request is merged, the main session deletes the branch, local and remote,
+and removes its worktree without asking.
 
 A force-push is for the builder's own branch after a rebase, with
 `--force-with-lease`. Ask the founder before rewriting history on a branch

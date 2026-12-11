@@ -329,7 +329,7 @@ function checkGitSegment(args) {
   if (sub === 'merge') blockMerge('subagents never run git merge.');
 
   if (sub === 'branch' && tail.some((t) => DELETE_FLAGS.has(t))) {
-    blockMerge('subagents never delete branches; cleanup runs on founder approval.');
+    blockMerge('subagents never delete branches; the main session deletes a branch once its PR is merged.');
   }
 
   if (sub === 'push' && pushDeletesRemoteBranch(tail)) {
@@ -382,7 +382,7 @@ function checkByTextFallback(command) {
 
   for (const tokens of gitInvocationTails(command, 'branch')) {
     if (tokens.some((t) => DELETE_FLAGS.has(t))) {
-      fallback('subagents never delete branches; cleanup runs on founder approval.');
+      fallback('subagents never delete branches; the main session deletes a branch once its PR is merged.');
     }
   }
 
