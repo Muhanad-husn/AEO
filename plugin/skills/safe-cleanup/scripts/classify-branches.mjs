@@ -4,7 +4,7 @@
  *
  * Scope: LOCAL branches only. This script NEVER touches the remote (no push --delete).
  * Default: DRY-RUN — it reports and deletes nothing. Deletion happens only with --apply --yes
- * plus the category flag(s) you approve.
+ * plus the category flag(s) you pass.
  *
  * Safety guarantees:
  *   - Stops rather than run on a detached HEAD (the "current branch" must be well-defined to protect it).
@@ -36,7 +36,7 @@
  *   --yes               required with --apply as an explicit go-ahead
  *   --delete-merged     in apply mode, delete branches classified "merged"
  *   --delete-abandoned  in apply mode, also delete "abandoned" (closed-unmerged-PR) branches — these carry
- *                       commits NOT in the base; you opt into losing them (recoverable via reflog / the log)
+ *                       commits NOT in the base; the recovery SHA is logged first (restore with git branch <name> <sha>)
  *   --log <path>        recovery-log path (default: .tdd-branch-cleanup.log at repo root)
  *   --json              also print machine-readable JSON of the classification
  */

@@ -98,11 +98,11 @@ orphaned plugin caches Claude Code is holding, not just this one.
 
 | Skill | How it runs | What it does |
 | --- | --- | --- |
-| `sprint-plan` | `/aeo:sprint-plan` only | Decomposes a phase of the spec into a sprint backlog of GitHub issues, each body drafted to disk for your review before anything is filed. |
-| `new-project` | on description | Stands up a new repository with its goal written down, to one green commit on `main`, and prepares branch protection. |
+| `sprint-plan` | `/aeo:sprint-plan` only | Decomposes a phase of the spec into a sprint backlog of GitHub issues, each body drafted to disk and checked for independence, then filed without waiting for you. |
+| `new-project` | on description | Stands up a new repository with its goal written down, to one green commit on `main`, and creates the remote and its branch protection. |
 | `build` | on description | How a change to existing code is made here: a bug, a small fix, a rename, a config tweak, a behaviour a slice plan names. |
 | `pr` | on description | Opens a pull request on a green branch, with a body that says what changed, what it cost and which number it expects to move. |
-| `safe-cleanup` | on description | Retires local branches whose pull requests are done, deleting merged branches without asking and anything else only on your approval, with a recovery SHA logged for each. |
+| `safe-cleanup` | on description | Retires local branches whose pull requests are done, deleting merged and abandoned branches without asking, with a recovery SHA logged for each. |
 
 ## The gates
 

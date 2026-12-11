@@ -1,16 +1,17 @@
 ---
 name: sprint-plan
-description: Decompose a phase of the product spec into a sprint backlog of GitHub issues, each linked to its own slice plan file, with every issue body drafted to disk for founder review before anything is filed. Use at the start of a sprint, or when asked to plan the sprint, build the backlog, or turn a spec section into issues.
+description: Decompose a phase of the product spec into a sprint backlog of GitHub issues, each linked to its own slice plan file, with every issue body drafted to disk and checked for independence before it is filed. Use at the start of a sprint, or when asked to plan the sprint, build the backlog, or turn a spec section into issues.
 disable-model-invocation: true
 ---
 
 # Sprint Plan
 
-Turns a scoped phase of spec work into a reviewed, filed backlog: one
+Turns a scoped phase of spec work into a filed backlog: one
 GitHub issue per thin vertical slice, each carrying its acceptance
-criterion, its mechanism, and a link to its plan file. Nothing is filed
-until the founder has approved the drafts. Issue bodies are written to
-disk first, then created through the GitHub issue tools.
+criterion, its mechanism, and a link to its plan file. Issue bodies are
+written to disk first and checked by the independence script, then created
+through the GitHub issue tools without waiting for the founder. A founder who
+dislikes a slice closes or edits the issue.
 
 ## Procedure
 
@@ -27,7 +28,7 @@ disk first, then created through the GitHub issue tools.
    library, then a single model call. Only reach past one option when the
    one before it doesn't fit.
 
-3. **Draft the issues locally. File nothing yet.** One draft per slice,
+3. **Draft the issues locally, before filing anything.** One draft per slice,
    written to `<plans>/<feature-slug>/issues/<NN>-<slice-slug>.issue.md`:
 
    ````markdown
@@ -65,9 +66,8 @@ disk first, then created through the GitHub issue tools.
    `${CLAUDE_PLUGIN_ROOT}/scripts/independence.mjs` parses; that file's
    header comment is the format's only definition.
 
-4. **The founder reviews the drafts.** Present the backlog as a table
-   (title, dependency, size, **parallel-safe group**) plus the draft
-   files. Compute the group column by running
+4. **Check the drafts.** Build the backlog table (title, dependency,
+   size, **parallel-safe group**) for the final report. Compute the group column by running
    `node "${CLAUDE_PLUGIN_ROOT}/scripts/independence.mjs" <draft1> <draft2> ...`
    over the batch's draft files and reading its exit code — 0 means the
    whole set can run together, 1 means it can't. On 1, its findings name
@@ -75,15 +75,14 @@ disk first, then created through the GitHub issue tools.
    separate groups (or mark the dependent one sequential-after) and
    re-run the rest to confirm before filling in the table. Fill the
    column from the script's result, not by hand, because a guessed group
-   is how two writers end up in the same file. File nothing until it's
-   approved.
+   is how two writers end up in the same file.
 
-5. **File on approval**, through the GitHub issue tools, with the
+5. **File the issues**, through the GitHub issue tools, with the
    `sub:<subproject-slug>` label plus any status labels. Back-fill each
    slice plan and the plans index with the real issue numbers, cross-linked
    in both directions.
 
-6. **Report** `DONE` with the filed issue list. The founder starts the
+6. **Report** `DONE` with the backlog table and the filed issue numbers. The founder starts the
    first unblocked issue by asking a session to build it by number, for
    example "build #6": one issue per session and worktree.
 
@@ -96,7 +95,7 @@ existing labels before creating any.
 
 ## Rules
 
-- Nothing is filed before founder approval of the drafts.
+- Drafts are written and checked by the independence script before anything is filed.
 - Every issue links its plan and spec section; every plan links its
   issue.
 - Dependencies are explicit. Issues are started in the order they give.

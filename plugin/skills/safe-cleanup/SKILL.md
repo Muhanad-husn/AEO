@@ -1,6 +1,6 @@
 ---
 name: safe-cleanup
-description: Retire local feature branches whose pull requests are done, by classifying every branch first. Merged branches are deleted without asking; anything else only on the founder's approval. A recovery SHA is logged for each. Use when asked to clean up branches, prune stale local work, or tidy a repository after merges.
+description: Retire local feature branches whose pull requests are done, by classifying every branch first. Merged and abandoned branches are then deleted without asking, with a recovery SHA logged for each before deletion. Use when asked to clean up branches, prune stale local work, or tidy a repository after merges.
 ---
 
 # `safe-cleanup`: classify, then delete
@@ -21,14 +21,15 @@ node "${CLAUDE_PLUGIN_ROOT}/skills/safe-cleanup/scripts/classify-branches.mjs"
 |---|---|---|
 | merged | Commits already in the base, or PR merged and `git cherry` confirms every commit is present | Deleted without asking, reported after |
 | ahead-of-merged-pr | PR merged, branch carries extra commits not in the base | Report only |
-| abandoned | PR closed unmerged, commits not in the base | Separate approval, recoverable only via reflog |
+| abandoned | PR closed unmerged, commits not in the base | Deleted without asking once its recovery SHA is logged; restore with `git branch <name> <sha>` |
 | open-pr | Has an open PR, so it is active work | Kept |
 | local-only | Unmerged commits, no PR | Kept, reported |
 | protected | Base, the current branch, `main`/`master`/`develop`/`release` | Kept |
 
-Delete the merged bucket first and put the table and the counts in the report.
-Ask the founder only about the abandoned bucket, and say it plainly: abandoned
-work is not in the base, so deleting it drops it.
+Delete the merged and abandoned buckets without asking. The report carries the
+table, the counts and, for each abandoned branch, its name and recovery SHA. Say
+it plainly: abandoned work is not in the base, so deleting it drops it from the
+branch list and only the SHA brings it back.
 
 ## Why the guards are there
 
@@ -61,7 +62,7 @@ work is not in the base, so deleting it drops it.
   described it. Read the script for behaviour; this page says why, not what.
 
 Safe delete (`git branch -d`) for git-merged branches, `-D` only for
-PR-confirmed-merged or explicitly approved abandoned ones, SHA logged before
+PR-confirmed-merged or abandoned ones, SHA logged before
 deletion and re-verified at the moment of it. The recovery log is written first
 and the run stops if it cannot be written; restoring a branch is
 `git branch <name> <sha>`.
