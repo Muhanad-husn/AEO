@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "aeo",
-  "description": "A solo-operator AI software engineering harness with test-first build, on-demand review and triage, deterministic merge and test gates, and a GitHub-native issue and PR workflow.",
+  "description": "A solo-operator AI software engineering harness: advisory skills, test-first build, a deterministic merge gate, and a GitHub-native issue and PR workflow.",
   "owner": {
     "name": "Muhanad Abulhusn",
     "url": "https://github.com/Muhanad-husn/AEO"
@@ -15,7 +15,7 @@
         "path": "plugin",
         "ref": "v1.0.1"
       },
-      "description": "A solo-operator AI software engineering harness: test-first build, on-demand review and triage, deterministic merge and test gates, and a GitHub-native issue and PR workflow that keeps a human in the merge seat."
+      "description": "A solo-operator AI software engineering harness: advisory skills that say what this shop wants and why, test-first build, deterministic merge, and a GitHub-native issue and PR workflow that keeps a human in the merge seat."
     }
   ]
 }

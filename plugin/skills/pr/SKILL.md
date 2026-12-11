@@ -30,7 +30,8 @@ Attach evidence when it demonstrates something a reader cannot get from the
 diff: a screenshot of a rendered view, a transcript of a command that now
 behaves differently, a before and after number. When the diff already shows it,
 write one sentence saying the tests are green and where CI ran them, and attach
-nothing.
+nothing. Say a check passed only when a command in this session, or CI on this
+SHA, showed it, and name any check that was not run.
 
 `scripts/collect-evidence.mjs` copies evidence into the repository and runs the
 secret scan over it. The scan is cheap and it is about an outcome that cannot be
@@ -57,6 +58,9 @@ branch, resolved from the repository rather than assumed to be `main`
 push and `gh pr create` need no approval. Merging and branch deletion stay with
 the founder, and the `block-merge` hook holds that line for every subagent.
 
-Never force-push, never rewrite shared history, never push to the default
-branch. Say the branch name in the report, because something has to retire it
-later and this skill does not.
+A force-push is for the builder's own branch after a rebase, with
+`--force-with-lease`. Ask the founder before rewriting history on a branch
+someone else may have fetched, because it removes commits a reader already saw.
+The default branch takes changes through a pull request only, which is what
+keeps the merge with the founder. Say the branch name in the report, because
+something has to retire it later and this skill does not.

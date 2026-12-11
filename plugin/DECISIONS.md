@@ -1,6 +1,6 @@
 # Decisions the plugin's instructions depend on
 
-The skills and charters shipped here cite these by id. Each entry carries the rule
+The skills shipped here cite these by id. Each entry carries the rule
 and the reason it exists, so a session that has the plugin installed can resolve a
 citation without the repository the plugin was built in.
 
@@ -11,20 +11,20 @@ that repository.
 
 The ids are its ids, unchanged, so the same D24 means the same thing in both places.
 
-## D4 — The verifier is risk-triggered, not per-slice
+Contents:
 
-**Rule.** An independent verification runs when the change's risk calls for it, read
-off one rubric. Not on every slice.
-
-**Why.** A verifier on every slice roughly doubles agent cost and applies full
-ceremony to typo fixes. That is the process defect the practicality principle
-rejects: ceremony bought past the point where it buys anything.
-
-**One rubric, two consumers, one copy.** The `verify` lane and `safe-pr` both read
-`${CLAUDE_PLUGIN_ROOT}/skills/verify/references/risk-rubric.md`. Two consumers
-holding their own copies agree on the day they are written and drift silently after,
-with nothing in either file to say which reading is current. Read the verdict there.
-Do not restate the table.
+- D5 — GitHub issues are the single source of truth
+- D6 — Spec questions are batched, not blocking
+- D8 — The gates are Node, and a gate that cannot start fails open
+- D10 — The project records its test command, and the gate runs it
+- D12 — Plugin state lives in the project repo, never the plugin root
+- D16 — The default branch is resolved from repository evidence, never hardcoded
+- D17 — Two test tiers: the fast tier is the commit gate's, the full tier is CI's
+- D24 — A tier CI has already run on a commit is cited, never re-run locally
+- D30 — The commit gate is deleted, and block-merge stops re-deriving branch protection
+- D31 — The record names two tiers, and the doctrine says what a suite may cost
+- D32 — A harness red gets a couple of minutes; a logic red gets whatever it needs
+- D33 — A blank declaration in `settings.json` disarms the guard, and beats an exported one
 
 ## D5 — GitHub issues are the single source of truth
 
@@ -86,24 +86,8 @@ root's. A record that is present and unusable is a block, not a reason to adopt 
 parent's suite, because a gate that runs nothing and reports OK is worse than no gate.
 
 This is not a config file by the back door. It carries one value that only the project
-can know, it has no defaults to rot, and a project with a wrong record finds out on its
-next commit.
-
-## D11 — Three concurrency lanes, and the write-actor number lives in one file
-
-**Rule.** Read-only fan-out (review, research, verification, evidence checks) is
-unbounded, because nothing writes. Development actors that implement changes are
-limited, with one worktree, branch and PR each, and the limit is stated once, in
-`${CLAUDE_PLUGIN_ROOT}/skills/sprint-start/references/actor-cap.md`. Operation
-workers are bounded mechanical units inside one checkout, sized by the task.
-
-**Why.** The lanes carry different risk. Concurrent readers cannot collide.
-Concurrent writers can, which is what the worktree isolation and the limit are for.
-
-The limit is a founder-set operating parameter, not a constant tuned against a
-benchmark, so it is written where a founder can change it and nowhere else. A second
-copy is a number that can drift out of step with the one that governs, and a test
-fails if one appears. Read the value from that file.
+can know and it has no defaults to rot. A wrong record shows up as a red CI check or as
+the sandbox guard failing to recognise the project's suite.
 
 ## D12 — Plugin state lives in the project repo, never the plugin root
 
@@ -129,7 +113,7 @@ its only two callers, the commit gate and part of `block-merge`, are gone, and G
 branch protection now makes the check this fed. The **principle** stands wherever a
 skill resolves the default branch on its own terms — `git symbolic-ref --short
 refs/remotes/origin/HEAD`, or `gh repo view --json defaultBranchRef` — never a hardcoded
-`main`. `safe-pr`, `sprint-start` and `tdd-ci` all still need this and do it themselves.
+`main`. The `pr` skill resolves it this way before it opens a pull request.
 
 **Why.** A literal `main` last resort is the assumption this rule exists to remove.
 So is `git config --get init.defaultBranch`, which unqualified reads system and
@@ -153,8 +137,8 @@ the fast tier. The rest is CI's answer, not a step to repeat.
 
 **Amended by [D30](#d30--the-commit-gate-is-deleted-and-block-merge-stops-re-deriving-branch-protection).**
 The commit gate is deleted; nothing runs the fast tier as a local, blocking step any
-more. A builder still runs it before committing — that is ordinary practice, stated in
-`builder.md`, not a hook — and CI's required status check is what now enforces that the
+more. A builder still runs it before committing, which is ordinary practice stated in
+the `build` skill, not a hook, and CI's required status check is what now enforces that the
 fast tier reached green, the same way it already enforced the full tier.
 
 **Why.** Almost all of a gate suite's cost is process spawn. Those suites build real
@@ -177,7 +161,7 @@ ones that catch a gate failing open. They move to where a ten-minute suite belon
 
 **Rule.** No role re-runs a tier CI has already run on a commit in order to establish
 that commit's state. The evidence is the CI run, cited by run id, SHA and conclusion.
-This binds builders, reviewers, verifiers and whoever dispatches them.
+This binds builders and whoever dispatches them.
 
 **Why.** The two runs answer different questions. A local run answers *is my
 uncommitted work green*, about a tree no CI has seen. A CI run answers *was this
@@ -223,12 +207,12 @@ scaffolder (`new-project`) already does, at project creation.
 
 **Rule.** `aeo-tests.json` carries two keys. `test` is the cheap tier — what the inner
 loop runs on every green step and a builder runs before every commit. `test_full` is the
-exhaustive tier — what CI runs and what `safe-pr` cites. **`test_full` absent falls back
+exhaustive tier, what CI runs and what the `pr` skill cites. **`test_full` absent falls back
 to `test`**, so every record written before the key existed keeps meaning what it meant.
 `test_full` present and malformed is a block, in the same direction as every other bad
 field in that record.
 
-Alongside the key, `test-strategy.md` §9 gives the harness its first rule about cost:
+Alongside the key, the doctrine gets its first rule about cost:
 time one launch of the system under test during detection, install the stack's parallel
 runner where that reading is above roughly a second, keep tests that shell out under a
 timeout out of a full fan-out, allow several acceptance assertions to read one
@@ -271,8 +255,8 @@ when the measurement says the tiers have diverged.
 
 **What it costs.** A second key someone can get wrong, and a reading someone can skip. The
 first is why a malformed `test_full` blocks with a message naming the key rather than
-falling back silently; the second is why the measurement sits in `red-green-refactor`'s
-step 3 rather than only in a reference nobody opens twice.
+falling back silently; the second is why the `build` skill states it rather than leaving
+it to a reference nobody opens twice.
 
 ## D32 — A harness red gets a couple of minutes; a logic red gets whatever it needs
 
@@ -288,9 +272,9 @@ reason. Deleting without replacing is coverage laundering and is not available.
 shared cause — a fixture layer doing too much, a setup coupling tests, a path assembled
 instead of resolved — rather than the symptom N times.
 
-**Why.** `test-strategy.md` §6 already split good red from bad red, then told the agent to
-"fix the test/harness until it fails for the intended reason". *Until* was the whole
-instruction. Nothing bounded it, nothing said when to stop, and step 11's "on any unexpected
+**Why.** The first build's test doctrine already split good red from bad red, then told the
+agent to "fix the test/harness until it fails for the intended reason". *Until* was the whole
+instruction. Nothing bounded it, nothing said when to stop, and a later step's "on any unexpected
 red, shrink the step" applied the same remedy to both kinds — which for a harness red means
 the plumbing arrives more often, not less.
 

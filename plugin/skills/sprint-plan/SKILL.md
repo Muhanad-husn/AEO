@@ -30,7 +30,7 @@ disk first, then created through the GitHub issue tools.
 3. **Draft the issues locally. File nothing yet.** One draft per slice,
    written to `<plans>/<feature-slug>/issues/<NN>-<slice-slug>.issue.md`:
 
-   ```markdown
+   ````markdown
    # <type>(<feature-slug>): <slice goal> [slice NN]
 
    **Spec:** <specs>/<file>#<section> · **Plan:** <plans>/<feature-slug>/<NN>-<slice-slug>.md
@@ -56,7 +56,7 @@ disk first, then created through the GitHub issue tools.
 
    ## Out of scope
    <deferred items from the plan>
-   ```
+   ````
 
    `<plans>` and `<specs>` default to `plans/` and `specs/`. Use whatever
    the project already keeps its plans and specs under if that's already
@@ -73,8 +73,10 @@ disk first, then created through the GitHub issue tools.
    whole set can run together, 1 means it can't. On 1, its findings name
    the exact colliding or dependent pair; split just that pair into
    separate groups (or mark the dependent one sequential-after) and
-   re-run the rest to confirm before filling in the table. Never assert
-   the column by hand. File nothing until it's approved.
+   re-run the rest to confirm before filling in the table. Fill the
+   column from the script's result, not by hand, because a guessed group
+   is how two writers end up in the same file. File nothing until it's
+   approved.
 
 5. **File on approval**, through the GitHub issue tools, with the
    `sub:<subproject-slug>` label plus any status labels. Back-fill each

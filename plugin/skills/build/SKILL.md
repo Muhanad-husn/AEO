@@ -17,7 +17,7 @@ a test nobody knows the shape of.
 
 Red is committed. That is deliberate and it has a history: the first build shipped
 a `.claude/allow-red-commit` flag file that disabled the tests-green gate, dormant
-but one `New-Item` from live (V-01 in docs/EVIDENCE.md).
+but one `New-Item` from live (incident V-01 in `docs/EVIDENCE.md` of the AEO repository, github.com/Muhanad-husn/AEO).
 The escape hatch was deleted. Committing the red test openly is what replaced it,
 because an escape hatch exists only where the honest path is blocked.
 
@@ -34,7 +34,7 @@ cheap one runs on every green step and before every commit. The exhaustive one i
 CI's, and a CI run already green on a commit is cited, never repeated locally
 ([D24](${CLAUDE_PLUGIN_ROOT}/DECISIONS.md)).
 
-The gap this leaves is measured, not assumed. L-06 in docs/EVIDENCE.md: an
+The gap this leaves is measured, not assumed. Incident L-06 in the same record: an
 acceptance-level regression was invisible locally because the fast tier does not
 run the acceptance directory, so acceptance breakage is only ever found in CI. The
 countermeasure that came out of it holds here. A change touching a module with
@@ -69,7 +69,7 @@ not one of the available moves.
 Before starting an issue and before finishing it, the building agent looks at
 branches, worktrees and unstaged files and settles them itself. The founder was
 writing "check the git i suspect a stale branch or work tree" and "decide over the
-changed unstaged files" mid-session (#239). A worktree whose branch is merged is
+changed unstaged files" mid-session. A worktree whose branch is merged is
 removed. A merged branch is named in one line for the orchestrator to delete,
 because `block-merge` keeps branch deletion with the orchestrator. An unmerged stale
 branch or worktree is reported in one line and left alone. Unstaged files are
@@ -90,8 +90,9 @@ updated in the same branch.
 
 ## The number this is aimed at
 
-`D:\RLM` ran phases 0 to 5 in four days for $3.50 across 48 merged pull requests,
-under one hook and two skills. The same product under the first build's lanes took
-sixteen days and $20.58 over 122 pull requests and produced no graded report
-(PLAN.md section 4a). Everything above is what survived that comparison. A want on
-this page that costs a consumer days or dollars is wrong and gets deleted.
+RLM, the project this harness was measured on, ran phases 0 to 5 in four days for
+$3.50 across 48 merged pull requests, under one hook and two skills. The same
+product under the first build's lanes took sixteen days and $20.58 over 122 pull
+requests and produced no graded report. Everything above is what survived that
+comparison. A want on this page that costs a consumer days or dollars is wrong
+and gets deleted.

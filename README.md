@@ -1,11 +1,10 @@
 # AEO
 
-A Claude Code plugin that runs a solo-operator AI software shop: a builder
-takes work test-first from a GitHub issue to a pull request, on-demand
-reviewer and triage roles check it, and hooks enforce the merge and test
-rules deterministically instead of by prompt. You stay in the merge seat.
-Nothing in this plugin merges a pull request or pushes to your default
-branch.
+A Claude Code plugin that runs a solo-operator AI software shop: advisory
+skills say how work goes test-first from a GitHub issue to a pull request,
+and one hook keeps merging and your production data out of an agent's hands,
+deterministically instead of by prompt. You stay in the merge seat. Nothing
+in this plugin merges a pull request or pushes to your default branch.
 
 ## Before you install: Node is required
 
@@ -107,7 +106,7 @@ orphaned plugin caches Claude Code is holding, not just this one.
 
 ## The gates
 
-Two gate scripts are wired through `hooks/hooks.json`. One refuses; the other
+Two scripts are wired through `hooks/hooks.json`. One refuses; the other
 never blocks anything — it reports. A local commit gate used to sit here too;
 it duplicated a check GitHub's own branch protection already makes
 server-side, and it is deleted (see "Who merges" below).
@@ -130,10 +129,10 @@ themselves. Both numbers are correct; they're counting different things.
 
 ## Who merges
 
-You do. Always. Every lane stops at a pull request and waits for your
+You do. Always. All work stops at a pull request and waits for your
 approval; a subagent has no path to `git merge` or `gh pr merge`, no
 matter how it is invoked. Your
-own session merges, but only once you've approved it, never on a role's
+own session merges, but only once you've approved it, never on an agent's
 judgment and never before that approval. That's the product, not a
 limitation of it.
 
