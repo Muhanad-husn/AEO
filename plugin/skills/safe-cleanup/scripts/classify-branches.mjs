@@ -415,7 +415,7 @@ function main() {
   if (!apply) {
     console.log('\n(DRY-RUN — nothing deleted.)');
     if (merged.length) console.log(`  To delete the ${merged.length} merged branch(es):     ${fullCmd} --apply --yes --delete-merged`);
-    if (abandoned.length) console.log(`  To ALSO delete the ${abandoned.length} abandoned branch(es): add --delete-abandoned (these drop commits not in ${base} — recoverable via reflog only)`);
+    if (abandoned.length) console.log(`  To ALSO delete the ${abandoned.length} abandoned branch(es): add --delete-abandoned (these drop commits not in ${base}; the recovery SHA is logged first, restore with git branch <name> <sha>)`);
     const kept = aheadPr.length + openPr.length + localOnly.length;
     if (kept) console.log(`  ${kept} branch(es) are never auto-deleted (open PR, unmerged local work, or commits beyond a merged PR).`);
     return;
