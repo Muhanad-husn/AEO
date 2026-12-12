@@ -24,6 +24,18 @@ size for a one-line fix as for a new subsystem, and nothing in it could be
 trimmed because the shape was fixed rather than argued. Writing three answers
 from scratch costs less than editing a form down.
 
+One more thing belongs in the body when it applies: each third-party package the
+branch adds, or upgrades to a new major version. CI shows the code works with a
+package; it does not show whether the package is safe to trust (a lookalike name,
+an abandoned project, an install script), and once merged it ships. The founder's
+only other guard is spotting a new entry in the diff, so naming it puts that
+judgement in front of him. Find them by comparing the dependency manifests with
+the base branch: `pyproject.toml`, `requirements*.txt`, `package.json`, and
+whatever manifest the project's stack uses. Lockfile-only churn and transitive
+packages are left out. Write the package name, the version or range, and one line
+on why it is needed; for a major upgrade, the old major and the new one. A branch
+that adds none says nothing about packages.
+
 ## Evidence
 
 Attach evidence when it demonstrates something a reader cannot get from the
