@@ -26,7 +26,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      # No install step and no dependencies, by design: node --test only.
+      # The plugin and the marketplace manifest are checked by Claude Code's own validator.
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: claude plugin validate plugin --strict
+      - run: claude plugin validate . --strict
+      # No install step for the repository itself and no dependencies, by design: node --test only.
       #
       # GH_TOKEN arms the L-08 group in tests/skills/classify-branches.test.mjs. Those
       # three tests need an authenticated gh — they assert that a FAILED `gh pr list` is

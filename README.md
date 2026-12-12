@@ -39,7 +39,7 @@ collaborator access is involved.
 
 ### Versions: you install a release tag
 
-The current release is **v1.0.2**, which brings the skills in line with current Claude guidance and cuts the steps that wait for your approval down to the merge. Phase 6 removed the rules that two live runs showed
+The current release is **v1.0.3**, which brings the skills in line with current Claude guidance and cuts the steps that wait for your approval down to the merge. Phase 6 removed the rules that two live runs showed
 never stopped real harm, and the trimmed plugin was scored on a consuming project.
 
 **The tag pins your install.** The marketplace entry fetches `plugin/` from
@@ -103,6 +103,8 @@ orphaned plugin caches Claude Code is holding, not just this one.
 | `build` | on description | How a change to existing code is made here: a bug, a small fix, a rename, a config tweak, a behaviour a slice plan names. |
 | `pr` | on description | Opens a pull request on a green branch, with a body that says what changed, what it cost and which number it expects to move. |
 | `safe-cleanup` | on description | Retires local branches whose pull requests are done, deleting merged and abandoned branches without asking, with a recovery SHA logged for each. |
+
+For your own changes in your own session, Claude Code's `/ship` commits, opens the pull request and fixes CI, and never merges. It does not replace the `pr` skill, because only a line you type starts it and a dispatched builder cannot.
 
 ## The gates
 
