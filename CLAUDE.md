@@ -9,8 +9,8 @@ sixteen days and 122 pull requests without a graded report. The RLM rebuild ran 
 page of rules, one hook and two skills, and reached rubric 90 on the reference sample in
 four days for $3.50 (`D:\RLM`, `PLAN.md` section 4a). This repository is now run the same
 way. `PLAN.md` records what it built: the second build of the plugin, `plugin/` at
-`v1.0.2`, five skills and one gate, scored on three consuming projects and frozen since
-`v1.0.0` except for fixes a consumer reports. `docs/`, `logs/` and `source/` are the first
+`v1.0.2`, five skills and one gate, scored on three consuming projects. It changes when a
+consumer reports a fix or the founder asks for a change. `docs/`, `logs/` and `source/` are the first
 build's record: read them for the incidents they hold, never for the process.
 
 **Who decides.** Muhanad. He merges. He wants one recommendation with the number behind
