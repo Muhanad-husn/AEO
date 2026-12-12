@@ -29,7 +29,7 @@ branch adds, or upgrades to a new major version. CI shows the code works with a
 package; it does not show whether the package is safe to trust (a lookalike name,
 an abandoned project, an install script), and once merged it ships. The founder's
 only other guard is spotting a new entry in the diff, so naming it puts that
-judgement in front of him. Find them by comparing the dependency manifests with
+judgement where it will be read. Find them by comparing the dependency manifests with
 the base branch: `pyproject.toml`, `requirements*.txt`, `package.json`, and
 whatever manifest the project's stack uses. Lockfile-only churn and transitive
 packages are left out. Write the package name, the version or range, and one line
