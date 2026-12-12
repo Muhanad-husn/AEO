@@ -13,7 +13,7 @@
         "source": "git-subdir",
         "url": "https://github.com/Muhanad-husn/AEO.git",
         "path": "plugin",
-        "ref": "v1.0.1"
+        "ref": "v1.0.2"
       },
       "description": "A solo-operator AI software engineering harness: advisory skills that say what this shop wants and why, test-first build, deterministic merge, and a GitHub-native issue and PR workflow that keeps a human in the merge seat."
     }
