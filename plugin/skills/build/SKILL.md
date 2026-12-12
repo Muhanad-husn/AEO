@@ -90,6 +90,10 @@ without one inherits the session's model, which is usually the most expensive on
 in use. A change that turns out to touch a shared module
 or core dependency wiring has stopped being fix-sized and is planned instead.
 
+When the orchestrator judges that a change needs a second reader before the pull
+request is presented, it runs `/code-review` on the branch. This adds no approval
+step.
+
 Commits are small, green, and Conventional. A spec the change contradicts is
 updated in the same branch.
 

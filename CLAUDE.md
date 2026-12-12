@@ -9,7 +9,7 @@ sixteen days and 122 pull requests without a graded report. The RLM rebuild ran 
 page of rules, one hook and two skills, and reached rubric 90 on the reference sample in
 four days for $3.50 (`D:\RLM`, `PLAN.md` section 4a). This repository is now run the same
 way. `PLAN.md` records what it built: the second build of the plugin, `plugin/` at
-`v1.0.2`, five skills and one gate, scored on three consuming projects. It changes when a
+`v1.0.3`, five skills and one gate, scored on three consuming projects. It changes when a
 consumer reports a fix or the founder asks for a change. `docs/`, `logs/` and `source/` are the first
 build's record: read them for the incidents they hold, never for the process.
 
@@ -32,9 +32,13 @@ what it cost, and which consumer number it expects to move.
    design, or security-critical code, and for any slice where Sonnet used both logic-red
    attempts. Fable is not used for code. When a new model ships, the orchestrator reads
    Anthropic's model-choice page and launch post and proposes an update to this line.
-3. Prose and read-only work (search, research, checking a page against its source) go to
-   a dispatched Haiku 5.5 agent at `high` effort. A rule or a skill is code-grade prose
-   and takes the slice's tier instead.
+   One exception: an edit of a few lines that copies a precedent (a string, a config
+   value, a version number, one sentence) the orchestrator makes itself, because two
+   one-line edits handed to a Haiku builder on 2026-12-12 took about three minutes each.
+   Everything larger is still written by a dispatched agent.
+3. Research that spans many files or sources goes to a dispatched Haiku 5.5 agent at
+   `high` effort; a lookup a few tool calls finish, the orchestrator does itself. A rule
+   or a skill is code-grade prose and takes the slice's tier instead.
 4. Prose gets no mechanical test. Text is read, diffed and fixed by hand. The eval scripts
    under `evals/` still run; they gate nothing.
 5. A coding task starts with its behavioural tests. They are committed red; the builder
@@ -64,6 +68,10 @@ build's log and is closed at D35; a new decision is one line in `PLAN.md`, dated
 the test files of the areas its change touches, from either tier. The whole
 integration tier runs in CI only; a tier CI already ran on a commit is cited, never
 re-run. A harness red gets minutes. A logic red gets two attempts.
+
+**Releases.** Before a release, `/claude-api prompt-audit` is run over `plugin/` and
+`claude plugin validate plugin --strict` passes. The release pull request bumps the
+version and moves the marketplace pin, and the tag follows the merge at once.
 
 **Worktrees and branches.** Cut from `main`, one per issue, deleted after merge. Nothing
 is left behind that a later session has to classify.
